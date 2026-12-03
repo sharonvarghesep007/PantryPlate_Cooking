@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { FavoriteButton } from '../components/FavoriteButton';
+
 import {
   ArrowLeft,
   Check,
@@ -158,6 +159,21 @@ export function RecipeDetailPage() {
               <span>Start Step-by-Step Cooking Mode</span>
             </button>
             <FavoriteButton slug={recipe.slug} title={recipe.title} showLabel />
+
+            <button
+              type="button"
+              onClick={async () => {
+                const url = window.location.href;
+                if (navigator.share) {
+                  await navigator.share({ title: recipe.title, url }).catch(() => { });
+                } else {
+                  await navigator.clipboard.writeText(url);
+                }
+              }}
+              className="inline-flex min-h-[52px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 text-base font-bold text-[var(--text-primary)]"
+            >
+              Share link
+            </button>
           </div>
         </div>
       </header>
@@ -211,10 +227,10 @@ export function RecipeDetailPage() {
               <li
                 key={`${ing.ingredientId}-${ing.unit}`}
                 className={`flex flex-col gap-1 rounded-xl border p-3.5 ${isStarred
-                    ? 'border-[var(--star-border)] bg-[var(--star-bg)]'
-                    : hasItem
-                      ? 'border-[var(--border-subtle)] bg-[var(--accent-soft)]/45'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
+                  ? 'border-[var(--star-border)] bg-[var(--star-bg)]'
+                  : hasItem
+                    ? 'border-[var(--border-subtle)] bg-[var(--accent-soft)]/45'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'
                   }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">

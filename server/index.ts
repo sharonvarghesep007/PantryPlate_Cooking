@@ -7,6 +7,10 @@ import { attachUser } from './auth';
 import { recipesRouter } from './routes/recipes';
 import { authRouter } from './routes/auth';
 import { communityRouter } from './routes/community';
+import { mealPlanRouter } from './routes/mealPlan';
+import { shareRecipeRouter } from './routes/shareRecipe';
+
+
 
 seedDatabase();
 
@@ -16,6 +20,8 @@ const app = express();
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(attachUser);
+app.use('/api', mealPlanRouter);
+app.use('/api', shareRecipeRouter);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'pantryplate-api' });

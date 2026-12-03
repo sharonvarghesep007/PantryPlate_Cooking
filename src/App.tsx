@@ -10,6 +10,7 @@ import { HomePage } from './pages/HomePage';
 import { RecipesPage } from './pages/RecipesPage';
 import { RecipeDetailPage } from './pages/RecipeDetailPage';
 
+
 const CommunityPage = lazy(() =>
   import('./pages/CommunityPage').then((m) => ({ default: m.CommunityPage }))
 );
@@ -25,16 +26,12 @@ const SubstitutionsPage = lazy(() =>
 const ShoppingListPage = lazy(() =>
   import('./pages/ShoppingListPage').then((m) => ({ default: m.ShoppingListPage }))
 );
-
-function RouteShell({ titleKey, bodyKey }: { titleKey: string; bodyKey: string }) {
-  const { t } = useTranslation();
-  return (
-    <section className="mx-auto max-w-2xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
-      <h1 className="m-0 text-3xl font-bold text-[var(--text-primary)]">{t(titleKey)}</h1>
-      <p className="mt-3 mb-0 text-base text-[var(--text-secondary)]">{t(bodyKey)}</p>
-    </section>
-  );
-}
+const PlanPage = lazy(() =>
+  import('./pages/PlanPage').then((m) => ({ default: m.PlanPage }))
+);
+const ShareRecipePage = lazy(() =>
+  import('./pages/ShareRecipePage').then((m) => ({ default: m.ShareRecipePage }))
+);
 
 function PageFallback() {
   const { t } = useTranslation();
@@ -58,24 +55,8 @@ export function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/recipes" element={<RecipesPage />} />
                     <Route path="/recipes/:slug" element={<RecipeDetailPage />} />
-                    <Route
-                      path="/recipes/new"
-                      element={
-                        <RouteShell
-                          titleKey="comingSoon.shareRecipeTitle"
-                          bodyKey="comingSoon.shareRecipeBody"
-                        />
-                      }
-                    />
-                    <Route
-                      path="/plan"
-                      element={
-                        <RouteShell
-                          titleKey="comingSoon.planTitle"
-                          bodyKey="comingSoon.planBody"
-                        />
-                      }
-                    />
+                    <Route path="/recipes/new" element={<ShareRecipePage />} />
+                    <Route path="/plan" element={<PlanPage />} />
                     <Route path="/favorites" element={<FavoritesPage />} />
                     <Route path="/shopping-list" element={<ShoppingListPage />} />
                     <Route path="/substitutions" element={<SubstitutionsPage />} />
