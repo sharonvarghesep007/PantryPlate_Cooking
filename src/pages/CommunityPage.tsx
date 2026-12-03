@@ -8,6 +8,7 @@ import {
   Plus,
   Send,
   ShieldAlert,
+  Trash2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { CommunityComment, CommunityPost, PostType } from '../types';
@@ -126,6 +127,19 @@ export function CommunityPage() {
       setStatusMessage('Your post is live! Thanks for sharing with the kitchen community.');
     } finally {
       setSubmittingPost(false);
+    }
+  };
+
+  const handleDeletePost = async (postId: string) => {
+    if (!window.confirm('Delete this post? This cannot be undone.')) return;
+    const res = await fetch(`/api/community/posts/${postId}`, { method: 'DELETE' });
+    if (res.ok) {
+      setPosts((prev) => prev.filter((p) => p.id !== postId));
+      if (openPostId === postId) setOpenPostId(null);
+      setStatusMessage('Your post was deleted.');
+    } else {
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      setStatusMessage(data.error || 'Could not delete the post.');
     }
   };
 
@@ -383,11 +397,10 @@ export function CommunityPage() {
               type="button"
               aria-pressed={active}
               onClick={() => setFilterType(val)}
-              className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
-                active
+              className={`min-h-[44px] rounded-full border px-4 py-2 text-sm font-bold transition-colors ${active
                   ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-primary-text)]'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-              }`}
+                }`}
             >
               {label}
             </button>
@@ -410,6 +423,10 @@ export function CommunityPage() {
             const meta = POST_TYPE_META[post.postType];
             const isOpen = openPostId === post.id;
             const comments = commentsByPost[post.id] ?? [];
+            const canDelete =
+              !!user &&
+              (user.id === post.authorId ||
+                (user as { role?: string }).role === 'moderator');
 
             return (
               <li
@@ -447,11 +464,10 @@ export function CommunityPage() {
                     type="button"
                     aria-pressed={post.viewerHasHelpful}
                     onClick={() => handleToggleHelpful(post.id)}
-                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition-colors ${
-                      post.viewerHasHelpful
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold transition-colors ${post.viewerHasHelpful
                         ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-                    }`}
+                      }`}
                   >
                     <Heart
                       className={`h-4 w-4 ${post.viewerHasHelpful ? 'fill-current' : ''}`}
@@ -477,11 +493,10 @@ export function CommunityPage() {
                     type="button"
                     aria-pressed={post.viewerHasSaved}
                     onClick={() => handleToggleSave(post.id)}
-                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold ${
-                      post.viewerHasSaved
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3.5 text-sm font-bold ${post.viewerHasSaved
                         ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-soft-text)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-                    }`}
+                      }`}
                   >
                     <Bookmark
                       className={`h-4 w-4 ${post.viewerHasSaved ? 'fill-current' : ''}`}
@@ -489,6 +504,17 @@ export function CommunityPage() {
                     />
                     <span>{post.viewerHasSaved ? 'Saved' : 'Save'}</span>
                   </button>
+
+                  {canDelete && (
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePost(post.id)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 text-sm font-bold text-[var(--danger-text)] hover:bg-[var(--bg-subtle)]"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                      <span>Delete</span>
+                    </button>
+                  )}
 
                   <button
                     type="button"

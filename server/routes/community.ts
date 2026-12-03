@@ -43,20 +43,20 @@ function queryPostRow(postId: string, viewerId: string | null): CommunityPost | 
     )
     .get(viewerId ?? '', viewerId ?? '', postId) as
     | {
-        id: string;
-        author_id: string;
-        author_name: string;
-        post_type: PostType;
-        title: string;
-        body: string;
-        rescued_ingredient: string | null;
-        helpful_count: number;
-        status: 'visible' | 'hidden';
-        created_at: string;
-        comment_count: number;
-        viewer_helpful: number;
-        viewer_saved: number;
-      }
+      id: string;
+      author_id: string;
+      author_name: string;
+      post_type: PostType;
+      title: string;
+      body: string;
+      rescued_ingredient: string | null;
+      helpful_count: number;
+      status: 'visible' | 'hidden';
+      created_at: string;
+      comment_count: number;
+      viewer_helpful: number;
+      viewer_saved: number;
+    }
     | undefined;
 
   if (!r) return null;
@@ -158,14 +158,14 @@ communityRouter.get('/community/posts/:id', (req: AuthedRequest, res) => {
        ORDER BY c.created_at ASC`
     )
     .all(post.id) as Array<{
-    id: string;
-    post_id: string;
-    author_id: string;
-    author_name: string;
-    body: string;
-    status: 'visible' | 'hidden';
-    created_at: string;
-  }>;
+      id: string;
+      post_id: string;
+      author_id: string;
+      author_name: string;
+      body: string;
+      status: 'visible' | 'hidden';
+      created_at: string;
+    }>;
 
   const comments: CommunityComment[] = commentRows.map((c) => ({
     id: c.id,
@@ -355,15 +355,15 @@ communityRouter.get(
          ORDER BY r.created_at DESC`
       )
       .all() as Array<{
-      id: string;
-      post_id: string;
-      post_title: string;
-      post_body: string;
-      post_author_name: string;
-      reason: string;
-      status: 'open' | 'resolved' | 'dismissed';
-      created_at: string;
-    }>;
+        id: string;
+        post_id: string;
+        post_title: string;
+        post_body: string;
+        post_author_name: string;
+        reason: string;
+        status: 'open' | 'resolved' | 'dismissed';
+        created_at: string;
+      }>;
 
     const reports: PostReportItem[] = rows.map((r) => ({
       id: r.id,
@@ -416,3 +416,26 @@ communityRouter.post(
     res.json({ ok: true });
   }
 );
+
+// NEW: authors (and moderators) can delete a post
+communityRouter.delete('/community/posts/:id', requireAuth, (req: AuthedRequest, res) => {
+  const postId = String(req.params.id);
+  const post = db
+    .prepare('SELECT author_id FROM community_posts WHERE id = ?')
+    .get(postId) as { author_id: string } | undefined;
+
+  if (!post) {
+    res.status(404).json({ error: 'Post not found.' });
+    return;
+  }
+
+  const isOwner = post.author_id === req.user!.id;
+  const isModerator = req.user!.role === 'moderator';
+  if (!isOwner && !isModerator) {
+    res.status(403).json({ error: 'You can only delete your own posts.' });
+    return;
+  }
+
+  db.prepare('DELETE FROM community_posts WHERE id = ?').run(postId);
+  res.json({ ok: true });
+});
