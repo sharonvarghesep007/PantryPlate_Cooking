@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PantryPlate logo">
+  <circle cx="32" cy="32" r="30" fill="#2B5B3F"/>
+  <circle cx="32" cy="34" r="19" fill="#FAF7F2"/>
+  <circle cx="32" cy="34" r="13" fill="none" stroke="#9A4A18" stroke-width="2.5"/>
+  <path d="M32 19c5 0 9 4 9 9-5 0-9-4-9-9z" fill="#2B5B3F"/>
+  <path d="M23 28c4-1 8 2 9 6-4 1-8-2-9-6z" fill="#4D7C5F"/>
+</svg>

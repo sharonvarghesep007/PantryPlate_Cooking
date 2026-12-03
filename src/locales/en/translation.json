@@ -1,0 +1,57 @@
+{
+  "brand": "PantryPlate",
+  "skipToMain": "Skip to main content",
+  "nav": {
+    "home": "Home",
+    "recipes": "Recipes",
+    "plan": "Plan",
+    "community": "Community",
+    "kitchenMenu": "More",
+    "favorites": "Favorites",
+    "shoppingList": "Shopping list",
+    "substitutions": "Substitutions",
+    "shareRecipe": "Share a recipe",
+    "account": "Account"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "language": {
+    "label": "Language",
+    "switchLabel": "Switch language to Spanish",
+    "currentShort": "EN"
+  },
+  "footer": {
+    "tagline": "PantryPlate — Cook with what you already have.",
+    "note": "No ads, no grocery upsells, just everyday meals that cut food waste."
+  },
+  "home": {
+    "badge": "Cook what you have. Waste less food.",
+    "heading": "What's in your kitchen today?",
+    "subheading": "Tell us the everyday food in your fridge or cupboard. We'll show simple meals you can make right now—no extra shopping needed.",
+    "howItWorks": "How it works",
+    "step1Title": "1. Pick what you have",
+    "step1Body": "Search or tap common items. Star anything you want to use up before it spoils.",
+    "step2Title": "2. See best matches",
+    "step2Body": "Get easy recipes ranked by what fits your kitchen and dietary needs.",
+    "step3Title": "3. Cook & save food",
+    "step3Body": "Follow big, clear steps in Cooking Mode and keep leftovers fresh.",
+    "wasteTipLabel": "Waste-saving tip"
+  },
+  "comingSoon": {
+    "loading": "Loading view...",
+    "planTitle": "Weekly Meal Planner",
+    "planBody": "Plan 7 days of simple meals from one shared kitchen pool (Phase 5).",
+    "favoritesTitle": "Favorite Recipes",
+    "favoritesBody": "Your saved recipes in one tidy spot (Phase 2).",
+    "shoppingTitle": "Smart Shopping Gap List",
+    "shoppingBody": "Find the smallest set of everyday items that unlock the most recipes (Phase 6).",
+    "substitutionsTitle": "Ingredient Substitution Finder",
+    "substitutionsBody": "Search what you are missing and see common swaps you already own (Phase 2).",
+    "shareRecipeTitle": "Share a Recipe",
+    "shareRecipeBody": "Submit an everyday recipe for community review (Phase 4)."
+  }
+}

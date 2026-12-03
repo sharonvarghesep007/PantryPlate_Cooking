@@ -1,0 +1,57 @@
+{
+  "brand": "PantryPlate",
+  "skipToMain": "Ir al contenido principal",
+  "nav": {
+    "home": "Inicio",
+    "recipes": "Recetas",
+    "plan": "Plan",
+    "community": "Comunidad",
+    "kitchenMenu": "Más",
+    "favorites": "Favoritas",
+    "shoppingList": "Lista de compras",
+    "substitutions": "Sustituciones",
+    "shareRecipe": "Compartir receta",
+    "account": "Cuenta"
+  },
+  "theme": {
+    "dark": "Oscuro",
+    "light": "Claro",
+    "switchToDark": "Cambiar a modo oscuro",
+    "switchToLight": "Cambiar a modo claro"
+  },
+  "language": {
+    "label": "Idioma",
+    "switchLabel": "Cambiar idioma a inglés",
+    "currentShort": "ES"
+  },
+  "footer": {
+    "tagline": "PantryPlate — Cocina con lo que ya tienes.",
+    "note": "Sin anuncios ni compras extra, solo comidas sencillas que reducen el desperdicio."
+  },
+  "home": {
+    "badge": "Cocina con lo que tienes. Desperdicia menos.",
+    "heading": "¿Qué hay en tu cocina hoy?",
+    "subheading": "Dinos qué alimentos diarios tienes en tu nevera o despensa. Te mostraremos comidas fáciles para hacer ahora mismo.",
+    "howItWorks": "Cómo funciona",
+    "step1Title": "1. Elige lo que tienes",
+    "step1Body": "Busca o toca ingredientes comunes. Marca con estrella lo que quieras usar pronto.",
+    "step2Title": "2. Mira mejores opciones",
+    "step2Body": "Encuentra recetas ordenadas según tu cocina y tus filtros dietéticos.",
+    "step3Title": "3. Cocina y ahorra",
+    "step3Body": "Sigue pasos grandes en el Modo Cocina y guarda bien las sobras.",
+    "wasteTipLabel": "Consejo contra el desperdicio"
+  },
+  "comingSoon": {
+    "loading": "Cargando vista...",
+    "planTitle": "Planificador semanal",
+    "planBody": "Organiza 7 días de comidas sencillas desde una despensa compartida (Fase 5).",
+    "favoritesTitle": "Recetas favoritas",
+    "favoritesBody": "Tus recetas guardadas en un solo lugar (Fase 2).",
+    "shoppingTitle": "Lista inteligente de compras",
+    "shoppingBody": "Descubre los pocos ingredientes que desbloquean más recetas (Fase 6).",
+    "substitutionsTitle": "Buscador de sustituciones",
+    "substitutionsBody": "Busca qué te falta y mira reemplazos comunes que ya tienes (Fase 2).",
+    "shareRecipeTitle": "Compartir una receta",
+    "shareRecipeBody": "Envía una receta diaria para revisión de la comunidad (Fase 4)."
+  }
+}

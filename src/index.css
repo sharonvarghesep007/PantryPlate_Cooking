@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1ebe0;
+  --bg-elevated: #fcfaf6;
+
+  --text-primary: #1f241e;
+  --text-secondary: #4a5247;
+  --text-muted: #5c6358;
+
+  --accent-primary: #2b5b3f;
+  --accent-primary-hover: #1f462f;
+  --accent-primary-text: #ffffff;
+  --accent-soft: #e4efe8;
+  --accent-soft-text: #1c412b;
+
+  --accent-warm: #9a4a18;
+  --accent-warm-soft: #fceddf;
+  --accent-warm-text: #74340e;
+
+  --star-bg: #fef3c7;
+  --star-text: #78350f;
+  --star-border: #d97706;
+
+  --danger-bg: #fee2e2;
+  --danger-text: #991b1b;
+
+  --border-subtle: #dcd5c8;
+  --border-strong: #6d685e;
+  --focus-ring: #1c4c31;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #141915;
+  --bg-surface: #1d241e;
+  --bg-subtle: #262f27;
+  --bg-elevated: #222a23;
+
+  --text-primary: #f3efe6;
+  --text-secondary: #c5ccc1;
+  --text-muted: #abb3a7;
+
+  --accent-primary: #6fcf97;
+  --accent-primary-hover: #86dba9;
+  --accent-primary-text: #0d1a12;
+  --accent-soft: #21382a;
+  --accent-soft-text: #b7ebd0;
+
+  --accent-warm: #f4a261;
+  --accent-warm-soft: #3a2718;
+  --accent-warm-text: #fbd1ad;
+
+  --star-bg: #3d2c12;
+  --star-text: #fde68a;
+  --star-border: #f59e0b;
+
+  --danger-bg: #451a1a;
+  --danger-text: #fecaca;
+
+  --border-subtle: #354036;
+  --border-strong: #7e8b7f;
+  --focus-ring: #9ce2b5;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* High-visibility focus state for keyboard users (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"],
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
