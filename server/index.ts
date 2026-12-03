@@ -11,7 +11,7 @@ import { communityRouter } from './routes/community';
 seedDatabase();
 
 const app = express();
-const PORT = Number(process.env.PORT || 3001);
+
 
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
@@ -33,6 +33,8 @@ if (process.env.NODE_ENV === 'production' && fs.existsSync(distDir)) {
   });
 }
 
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(`PantryPlate API running on http://127.0.0.1:${PORT}`);
+const PORT = Number(process.env.PORT) || 3001;
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`PantryPlate API running on port ${PORT}`);
 });
